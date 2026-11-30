@@ -179,6 +179,23 @@ install_fedora() {
         alacritty \
         helix
 
+    # v2rayN: official x86_64 RPM for Fedora.
+    (
+        if rpm -q v2rayN >/dev/null 2>&1; then
+            printf '%s\n' 'v2rayN is already installed; skipping.'
+            exit 0
+        fi
+        v2rayn_version=7.25.6
+        v2rayn_sha256=9468c63e7c5064ac4eefa6e6fecfb5d9320d18af94920566ea8b0aaaf3ac0ae1
+        v2rayn_tmp=$(mktemp -d)
+        trap 'rm -rf -- "$v2rayn_tmp"' EXIT
+        v2rayn_rpm="$v2rayn_tmp/v2rayN-linux-rhel-64.rpm"
+        download_verified \
+            "https://github.com/2dust/v2rayN/releases/download/$v2rayn_version/${v2rayn_rpm##*/}" \
+            "$v2rayn_rpm" "$v2rayn_sha256" sha256sum
+        sudo dnf -y install "$v2rayn_rpm"
+    )
+
     # Lore VCS
     curl -fsSL https://raw.githubusercontent.com/EpicGames/lore/main/scripts/install.sh \
         | PATH="${LORE_INSTALL_DIR:-$HOME/.local/bin}:$PATH" bash
