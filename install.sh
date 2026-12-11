@@ -264,6 +264,7 @@ install_fedora() {
     sudo dnf -y install \
         clang \
         clang-tools-extra \
+        uv \
         rustup
 
     # Ensure Rust nightly is installed, preserving an existing default toolchain.
